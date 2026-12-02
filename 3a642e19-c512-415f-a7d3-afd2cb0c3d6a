@@ -1,0 +1,66 @@
+// ✏️ C'est LE fichier à modifier : [nom, prix, ancien prix, emoji, catégorie, description, lien image (optionnel)]
+// Pour mettre une vraie photo : colle son lien en dernière position, ex: "https://.../photo.jpg"
+const PRODUITS = [
+// ---- TECH ----
+["Mini projecteur LED portable",39.99,59.99,"📽️","Tech","Ton salon devient un cinéma. HD, compact, prêt en 10 secondes."],
+["Écouteurs sans fil Bluetooth 5.3",19.99,34.99,"🎧","Tech","Son clair, boîtier de charge, 20 h d’autonomie."],
+["Chargeur sans fil 15W",14.99,24.99,"🔋","Tech","Pose ton téléphone, il charge. Fini les câbles."],
+["Lampe LED RGB gaming",24.99,39.99,"💡","Tech","16 millions de couleurs, télécommande incluse."],
+["Support téléphone voiture magnétique",9.99,16.99,"📱","Tech","Fixation solide, GPS toujours visible, installation en 2 secondes."],
+["Montre connectée sport",29.99,49.99,"⌚","Tech","Pas, sommeil, cardio et notifications au poignet."],
+["Mini enceinte Bluetooth étanche",19.99,29.99,"🔊","Tech","Résiste à l’eau, basses puissantes, parfaite pour la plage."],
+["Ring light avec trépied",17.99,29.99,"📸","Tech","Lumière pro pour tes vidéos, photos et visios."],
+["Clavier mécanique RGB compact",34.99,54.99,"⌨️","Tech","Touches réactives, rétroéclairage, idéal gaming et bureau."],
+["Batterie externe 20 000 mAh",24.99,39.99,"🔌","Tech","Recharge ton téléphone jusqu’à 5 fois, 2 ports USB."],
+// ---- MAISON ----
+["Veilleuse projecteur galaxie",22.99,36.99,"🌌","Maison","Un ciel étoilé au plafond, ambiance relaxante garantie."],
+["Humidificateur d’air aromathérapie",19.99,32.99,"💨","Maison","Respire mieux, diffuse tes huiles essentielles."],
+["Organisateur de câbles (lot de 6)",9.99,14.99,"🧵","Maison","Bureau net en 5 minutes, adhésif solide."],
+["Tapis de bain antidérapant",12.99,19.99,"🛁","Maison","Séchage rapide, sécurité maximale."],
+["Guirlande lumineuse LED 10 m",11.99,19.99,"✨","Maison","Chaleureuse, USB, parfaite pour chambre et terrasse."],
+["Aspirateur à main sans fil",34.99,54.99,"🧹","Maison","Canapé, voiture, miettes : tout y passe, puissant et léger."],
+["Rangement sous lit pliable",16.99,26.99,"📦","Maison","Gagne de la place sans effort, grande capacité."],
+["Cintres antidérapants (lot de 20)",12.99,19.99,"👔","Maison","Ultra fins, ton dressing gagne 50 % de place."],
+["Diffuseur de parfum d’ambiance USB",17.99,27.99,"🕯️","Maison","Une odeur d’hôtel chez toi, silencieux."],
+["Horloge murale silencieuse design",21.99,34.99,"🕒","Maison","Style moderne, zéro tic-tac."],
+// ---- CUISINE ----
+["Mixeur portable rechargeable",19.99,32.99,"🥤","Cuisine","Tes smoothies partout, rechargeable en USB."],
+["Découpe-légumes multifonction",14.99,24.99,"🥕","Cuisine","Coupe, râpe, tranche en 10 secondes."],
+["Balance de cuisine digitale",11.99,18.99,"⚖️","Cuisine","Précise au gramme, plateau en verre."],
+["Lot de boîtes hermétiques (10 pièces)",24.99,39.99,"🍱","Cuisine","Fraîcheur garantie, micro-ondes et lave-vaisselle."],
+["Moulin à épices rechargeable",16.99,26.99,"🧂","Cuisine","Sel et poivre frais, mouture réglable."],
+["Fouet mousseur à lait électrique",9.99,15.99,"☕","Cuisine","Mousse de café de barista à la maison."],
+["Tapis de cuisson silicone",10.99,17.99,"🍪","Cuisine","Zéro accroche, plus de papier sulfurisé."],
+["Bouteille isotherme 750 ml",15.99,25.99,"🧴","Cuisine","Froid 24 h, chaud 12 h, inox premium."],
+// ---- BEAUTÉ ----
+["Rouleau de massage visage jade",12.99,22.99,"💆","Beauté","Détend, dégonfle et illumine ta peau."],
+["Brosse nettoyante visage électrique",19.99,34.99,"🧼","Beauté","Peau nette et douce, étanche et rechargeable."],
+["Lisseur-boucleur 2 en 1",24.99,44.99,"💇","Beauté","Lisse ou boucle sans abîmer, chauffe en 30 secondes."],
+["Lampe LED à ongles UV",16.99,27.99,"💅","Beauté","Manucure semi-permanente à la maison."],
+["Masque de sommeil 3D",8.99,14.99,"😴","Beauté","Obscurité totale, ultra confortable."],
+["Pinceaux de maquillage (set 12)",13.99,22.99,"🖌️","Beauté","Poils doux, rendu pro, trousse offerte."],
+["Épilateur indolore portable",26.99,44.99,"✂️","Beauté","Peau douce durablement, utilisation facile."],
+["Gua sha pierre naturelle",9.99,16.99,"🪨","Beauté","Le rituel beauté tendance en 5 minutes par jour."],
+// ---- SPORT ----
+["Bandes de résistance (set 5)",14.99,24.99,"🏋️","Sport","Muscle-toi partout, 5 niveaux de résistance."],
+["Roue abdominale + tapis",16.99,27.99,"💪","Sport","Abdos d’acier, antidérapante et silencieuse."],
+["Gourde sport 1 L avec paille",12.99,19.99,"🚰","Sport","Anti-fuite, repères horaires pour mieux t’hydrater."],
+["Corde à sauter connectée",13.99,22.99,"🤸","Sport","Compte tes sauts et tes calories."],
+["Pistolet de massage musculaire",39.99,69.99,"🔫","Sport","Récupération express, 6 têtes, 30 vitesses."],
+["Tapis de yoga antidérapant",19.99,32.99,"🧘","Sport","Épais, confortable, sangle de transport incluse."],
+// ---- ANIMAUX ----
+["Brosse auto-nettoyante chiens et chats",11.99,18.99,"🐕","Animaux","Enlève les poils en un clic, adoré des animaux."],
+["Fontaine à eau pour chat",24.99,39.99,"🐱","Animaux","Eau fraîche en continu, ultra silencieuse."],
+["Harnais réfléchissant chien",15.99,25.99,"🦮","Animaux","Confort et sécurité, visible de nuit."],
+["Jouet laser interactif chat",12.99,19.99,"🔴","Animaux","Des heures de jeu automatiques."],
+// ---- VOITURE ----
+["Aspirateur de voiture 12V",21.99,34.99,"🚗","Voiture","Habitacle impeccable en 5 minutes."],
+["Caméra de recul sans fil",29.99,49.99,"📹","Voiture","Créneaux faciles, vision nocturne."],
+["Organisateur de coffre pliable",17.99,27.99,"🧳","Voiture","Fini le bazar, se plie en 2 secondes."],
+["Désembueur pare-brise & lingettes",9.99,15.99,"🌫️","Voiture","Vitres claires même en hiver."],
+// ---- ENFANTS ----
+["Tablette d’écriture LCD enfants",12.99,21.99,"🎨","Enfants","Dessine, efface, recommence. Zéro papier gaspillé."],
+["Projecteur d’histoires pour enfants",18.99,29.99,"🧸","Enfants","Des histoires du soir qui s’affichent au plafond."],
+["Puzzle en bois éducatif",13.99,21.99,"🧩","Enfants","Éveille la logique, bois naturel sans danger."],
+["Sac à dos licorne enfant",16.99,26.99,"🦄","Enfants","Léger, solide et craquant, taille maternelle."]
+];
